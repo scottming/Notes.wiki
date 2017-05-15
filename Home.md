@@ -7,7 +7,7 @@
 
 **命令行三篇：**
 
-* [内置常用命令](CLIToolsforAnalysis01.md)
+* [内置常用命令](CLIToolsforAnalysis01)
 * [Python 常用命令行第三方包](CLIToolsforAnalysis02.md)
 * [如何利用 Python 快速写命令行工具？](CLIToolsforAnalysis03.md)
 
