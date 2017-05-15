@@ -1,6 +1,5 @@
 # Home
 
-[TOC]
 
 ### Command Line
 
