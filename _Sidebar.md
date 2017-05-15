@@ -1,15 +1,15 @@
 * Command Line
-    + [Basic shell toolbox](CLIToolsforAnalysis01.md)
-    + [Linux shell cheat sheet](LinuxCheatSheet.md)
-    + [Git](GitCheatSheet.md)
+    + [Basic shell toolbox](CLIToolsforAnalysis01)
+    + [Linux shell cheat sheet](LinuxCheatSheet)
+    + [Git](GitCheatSheet)
 * Python
-    + [More Itertools](PyMoreItertools.md)
-    + [Coroutines](PyCoroutineResources.md)
+    + [More Itertools](PyMoreItertools)
+    + [Coroutines](PyCoroutineResources)
 * Data Science
-    + [Numpy](PyNumpyPandasResources.md#numpy)
-    + [Pandas](PyNumpyPandasResources.md#pandas)
+    + [Numpy](PyNumpyPandasResources#numpy)
+    + [Pandas](PyNumpyPandasResources#pandas)
 * English Learning
-    + [Youtube](PractAEResources.md)
+    + [Youtube](PractAEResources)
 * Writing
-    + [Business Writing for Results](WRTGLogicalThinkingandWriting.md)
-    + [Logical Thinking and Writing](WRTGLogicalThinkingandWriting.md)
+    + [Business Writing for Results](WRTGLogicalThinkingandWriting)
+    + [Logical Thinking and Writing](WRTGLogicalThinkingandWriting)
