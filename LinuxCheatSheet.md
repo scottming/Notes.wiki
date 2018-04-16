@@ -59,8 +59,14 @@ unzip squash.zip
 切分文本，按行
 
 ```
-split -dl 10 --additional-suffix=.txt filename 1_100_split # 指定前缀
+split -dl 10 --additional-suffix=.txt filename 1_100_split # 指定前缀，用 -a 还能指定 几个 0
 split -dl 20 --additional-suffix=.txt filename # addtional-suffix 为前缀
+```
+
+切分成同样大小的文件
+
+```
+split -l $(( $( wc -l < weixin_all.txt ) / 4 + 1 )) weixin_all.txt weixin
 ```
 
 切分特定的行
@@ -121,6 +127,25 @@ sed -i 's/ /,/g' MathLinearBookFreq.csv # 后面的空格替换成`,`
 sed -i '1i/Frequency,Word' head.csv # 插入列名
 ```
 
+[bash - How can I convert tabs to spaces in every file of a directory? - Stack Overflow](https://stackoverflow.com/questions/11094383/how-can-i-convert-tabs-to-spaces-in-every-file-of-a-directory)
+
+
+find 的一种高级命令方式
+
+```
+find . -name '*.txt' ! -type d -exec bash -c 'expand -t 4 "$0" > /tmp/e && mv /tmp/e "$0"' {} \;
+```
+
+替换 tab 为4个 空格
+
+
+### ag 搜索和替换
+
+```
+ag -0 -l "ignoreWrongs" | xargs -0 sed -i -e "s/ignoreWrongs/ignoreDescriptions/g"
+```
+
+
 ### 杀死进程
 
 ps 查看进程
@@ -130,6 +155,7 @@ ps -ef
 ```
 
 ```
+netstat -vanp tcp | grep 11200
 fuser 8080/tcp
 fuser -k 8080/tcp
 ```
@@ -171,6 +197,17 @@ for f in *.mp3; do eyeD3 -t "${f%.mp3}" "$f"; done
 for f in *.aiff; do ffmpeg -i "$f" "${f%.aiff}.flac" -b:a 320k "${f%.aiff}.mp3"; done
 ```
 
+### 批量打印时间
+
+```
+for i in *mp4;
+do
+    echo $i
+    ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 -sexagesimal $i
+done
+```
+
+
 ### merge  视频
 
 ```
@@ -178,6 +215,13 @@ ffmpeg -safe 0 -f concat -i mylist.txt -c copy sharing.mov
 ```
 
 [h.264 - Concatenate two mp4 files using ffmpeg - Stack Overflow](http://stackoverflow.com/questions/7333232/concatenate-two-mp4-files-using-ffmpeg)
+
+
+### 转换视频格式
+
+```
+ffmpeg -i input.flv -an -c:v copy output.m4v
+```
 
 ### 查找含有某些内容的文件。
 
@@ -250,3 +294,19 @@ select * from MyTable;
 
 * [Export SQLite Database To a CSV File](http://www.sqlitetutorial.net/sqlite-export-csv/)
 * [database - Convert SQLITE SQL dump file to POSTGRESQL - Stack Overflow](http://stackoverflow.com/questions/4581727/convert-sqlite-sql-dump-file-to-postgresql)
+
+
+### awk
+
+awk 添加一列到文件夹里面
+
+```
+awk '{print $0","FILENAME}' * > tst.txt
+```
+
+## 密码管理
+
+```
+gpg --gen-key
+sudo apt-get install rng-tools
+```
